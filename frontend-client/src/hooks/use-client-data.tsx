@@ -106,6 +106,7 @@ export interface Interaction {
 
 export interface Meeting {
   idMeeting: string;
+  idDeal: string;
   scheduledAt: string;
   notesLogged: string;
   propertyAddress: string;

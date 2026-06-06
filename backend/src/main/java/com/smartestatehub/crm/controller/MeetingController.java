@@ -52,6 +52,13 @@ public class MeetingController {
         return ResponseEntity.ok(meetingService.updateMeetingStatus(meetingId, request, agentId));
     }
 
+    @PatchMapping("/{meetingId}/toggle")
+    public ResponseEntity<MeetingDto> toggleMeeting(
+            @PathVariable UUID meetingId,
+            @RequestHeader("X-Agent-Id") UUID agentId) {
+        return ResponseEntity.ok(meetingService.toggleMeeting(meetingId, agentId));
+    }
+
     @DeleteMapping("/{meetingId}")
     public ResponseEntity<Void> deleteMeeting(
             @PathVariable UUID meetingId,

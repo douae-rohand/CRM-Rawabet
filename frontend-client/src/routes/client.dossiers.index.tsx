@@ -278,8 +278,8 @@ export function DossiersListPage() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredDossiers.map((dossier: Dossier) => {
-            const stage = STAGE_CONFIG[dossier.stage] || { label: dossier.stage, tone: "neutral" };
-            const propertyType = PROPERTY_TYPES[dossier.propertyType] || dossier.propertyType;
+            const stage = (dossier.stage ? STAGE_CONFIG[dossier.stage] : null) || { label: dossier.stage || "Nouveau", tone: "neutral" as const };
+            const propertyType = (dossier.propertyType ? PROPERTY_TYPES[dossier.propertyType] : null) || dossier.propertyType || "Bien";
             const title = dossier.clientType === "BUYER" 
               ? `Achat — ${propertyType}`
               : `Vente — ${propertyType}`;

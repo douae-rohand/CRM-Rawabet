@@ -155,11 +155,10 @@ function LoginPage() {
           <div className="flex justify-center">
             <GoogleLogin
               onSuccess={handleGoogleSuccess}
-              onError={() => toast.error("Échec de la connexion Google")}
+              onError={() => { toast.error("Échec de la connexion Google"); }}
               useOneTap
               theme="outline"
               shape="rectangular"
-              locale="fr"
             />
           </div>
         </NeuCard>

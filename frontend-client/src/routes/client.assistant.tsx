@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, useRef, useEffect } from "react";
 import { Sparkles, ArrowUp, FileText, Loader2, Square } from "lucide-react";
 import { useClientData } from "@/hooks/use-client-data";
-import { ragApi } from "@/api/ragApi";
+import { ragApi, type ChatMessage } from "@/api/ragApi";
 import ReactMarkdown from 'react-markdown';
 
 export const Route = createFileRoute("/client/assistant")({
@@ -65,8 +65,8 @@ function ClientAssistant() {
     abortControllerRef.current = controller;
 
     try {
-      const history = messages.map(m => ({ 
-        role: m.role === "ai" ? "assistant" : "user", 
+      const history: ChatMessage[] = messages.map(m => ({ 
+        role: (m.role === "ai" ? "assistant" : "user") as "assistant" | "user", 
         content: m.text 
       }));
       

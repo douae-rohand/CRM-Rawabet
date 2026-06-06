@@ -102,6 +102,21 @@ public class MeetingService {
     }
 
     @Transactional
+    public MeetingDto toggleMeeting(UUID meetingId, UUID agentId) {
+        Meeting meeting = meetingRepository.findById(meetingId)
+                .orElseThrow(() -> new IllegalArgumentException("Réunion introuvable : " + meetingId));
+
+        if (meeting.getStatus() == MeetingStatus.COMPLETED) {
+            meeting.setStatus(MeetingStatus.PENDING);
+        } else {
+            meeting.setStatus(MeetingStatus.COMPLETED);
+            eventPublisher.publishEvent(new MeetingCompletedEvent(this, meeting));
+        }
+
+        return mapToDto(meetingRepository.save(meeting));
+    }
+
+    @Transactional
     public void deleteMeeting(UUID meetingId, UUID agentId) {
         Meeting meeting = meetingRepository.findById(meetingId)
                 .orElseThrow(() -> new IllegalArgumentException("Réunion introuvable : " + meetingId));
